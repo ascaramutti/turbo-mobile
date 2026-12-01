@@ -44,6 +44,7 @@ public class VehicleDetailActivity extends AppCompatActivity implements OnMapRea
     private ImageStorage imageStorage;
     private VehicleDetail vehicle;
     private List<Long> shiftDays;
+    private long selectedDay;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -143,14 +144,12 @@ public class VehicleDetailActivity extends AppCompatActivity implements OnMapRea
     }
 
     private void setUpShift(DriverStatus status) {
-        String[] days = new String[shiftDays.size()];
-        for (int i = 0; i < shiftDays.size(); i++) {
-            days[i] = DisplayFormat.dayAndDate(shiftDays.get(i));
-        }
-        ScreenSetup.fillSpinner(binding.shiftDay, days);
+        selectedDay = shiftDays.get(0);
         if (shiftDays.size() > 1) {
-            binding.shiftDay.setSelection(1);
+            selectedDay = shiftDays.get(1);
         }
+        binding.shiftDay.setText(DisplayFormat.dayAndDate(selectedDay));
+        binding.shiftDay.setOnClickListener(view -> showDayPicker());
 
         ScreenSetup.fillSpinner(binding.shiftTime, DisplayFormat.halfHours());
         binding.shiftTime.setSelection(16);
@@ -179,16 +178,24 @@ public class VehicleDetailActivity extends AppCompatActivity implements OnMapRea
             public void onNothingSelected(AdapterView<?> parent) {
             }
         };
-        binding.shiftDay.setOnItemSelectedListener(shiftChanged);
         binding.shiftTime.setOnItemSelectedListener(shiftChanged);
         binding.shiftDuration.setOnItemSelectedListener(shiftChanged);
 
         binding.requestBooking.setOnClickListener(v -> openConfirmDialog());
     }
 
+    private void showDayPicker() {
+        long firstDay = shiftDays.get(0);
+        long lastDay = shiftDays.get(shiftDays.size() - 1);
+        ScreenSetup.showDatePicker(this, selectedDay, firstDay, lastDay, day -> {
+            selectedDay = day;
+            binding.shiftDay.setText(DisplayFormat.dayAndDate(day));
+            showShift();
+        });
+    }
+
     private void showShift() {
-        long day = shiftDays.get(binding.shiftDay.getSelectedItemPosition());
-        long start = viewModel.getShiftStart(day, binding.shiftTime.getSelectedItemPosition());
+        long start = viewModel.getShiftStart(selectedDay, binding.shiftTime.getSelectedItemPosition());
         int hours = DURATIONS[binding.shiftDuration.getSelectedItemPosition()];
         int rate = vehicle.getHourlyRateCents();
         String total = DisplayFormat.money(viewModel.computeTotalCents(hours, rate));
@@ -210,8 +217,7 @@ public class VehicleDetailActivity extends AppCompatActivity implements OnMapRea
     }
 
     private void openConfirmDialog() {
-        long day = shiftDays.get(binding.shiftDay.getSelectedItemPosition());
-        long start = viewModel.getShiftStart(day, binding.shiftTime.getSelectedItemPosition());
+        long start = viewModel.getShiftStart(selectedDay, binding.shiftTime.getSelectedItemPosition());
 
         Bundle arguments = new Bundle();
         arguments.putLong(BookingConfirmDialogFragment.ARG_VEHICLE_ID, vehicle.getId());

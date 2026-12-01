@@ -16,6 +16,7 @@ import com.turbo.mobile.TurboApp;
 import com.turbo.mobile.data.model.DocumentType;
 import com.turbo.mobile.data.model.Result;
 import com.turbo.mobile.databinding.DialogUploadDocumentBinding;
+import com.turbo.mobile.ui.DisplayFormat;
 import com.turbo.mobile.ui.ScreenSetup;
 import com.turbo.mobile.ui.driver.MyDocumentsActivity;
 import com.turbo.mobile.ui.driver.viewmodels.MyDocumentsViewModel;
@@ -28,14 +29,13 @@ public class UploadDocumentDialogFragment extends DialogFragment {
 
     public static final String ARG_DOCUMENT_TYPE = "document_type";
 
-    private static final int DAYS_IN_LONGEST_MONTH = 31;
-    private static final int YEARS_AHEAD = 11;
+    private static final int YEARS_AHEAD = 10;
 
     private DialogUploadDocumentBinding binding;
     private MyDocumentsViewModel viewModel;
     private ImageStorage imageStorage;
     private DocumentType documentType;
-    private int firstYear;
+    private long expiryDate;
     private Uri cameraUri;
 
     private final ActivityResultLauncher<Uri> takePhoto =
@@ -70,7 +70,7 @@ public class UploadDocumentDialogFragment extends DialogFragment {
             binding.uploadTitle.setText(R.string.my_documents_upload_study_permit);
         }
 
-        setUpExpirySpinners();
+        setUpExpiryDate();
         binding.takePhoto.setOnClickListener(view -> openCamera());
         binding.chooseFromGallery.setOnClickListener(view -> pickPhoto.launch("image/*"));
 
@@ -90,25 +90,22 @@ public class UploadDocumentDialogFragment extends DialogFragment {
         binding = null;
     }
 
-    private void setUpExpirySpinners() {
-        String[] days = new String[DAYS_IN_LONGEST_MONTH];
-        for (int dayIndex = 0; dayIndex < DAYS_IN_LONGEST_MONTH; dayIndex++) {
-            days[dayIndex] = String.valueOf(dayIndex + 1);
-        }
-        ScreenSetup.fillSpinner(binding.expiryDay, days);
-        ScreenSetup.fillSpinner(binding.expiryMonth, getResources().getStringArray(R.array.my_documents_months));
-
+    private void setUpExpiryDate() {
         Calendar today = Calendar.getInstance();
-        firstYear = today.get(Calendar.YEAR);
-        String[] years = new String[YEARS_AHEAD];
-        for (int yearIndex = 0; yearIndex < YEARS_AHEAD; yearIndex++) {
-            years[yearIndex] = String.valueOf(firstYear + yearIndex);
-        }
-        ScreenSetup.fillSpinner(binding.expiryYear, years);
+        expiryDate = viewModel.getExpiryDate(today.get(Calendar.YEAR) + 1, today.get(Calendar.MONTH), today.get(Calendar.DAY_OF_MONTH));
+        binding.expiryDate.setText(DisplayFormat.fullDate(expiryDate));
+        binding.expiryDate.setOnClickListener(view -> showExpiryPicker());
+    }
 
-        binding.expiryDay.setSelection(today.get(Calendar.DAY_OF_MONTH) - 1);
-        binding.expiryMonth.setSelection(today.get(Calendar.MONTH));
-        binding.expiryYear.setSelection(1);
+    private void showExpiryPicker() {
+        Calendar tomorrow = Calendar.getInstance();
+        tomorrow.add(Calendar.DAY_OF_MONTH, 1);
+        Calendar lastDay = Calendar.getInstance();
+        lastDay.add(Calendar.YEAR, YEARS_AHEAD);
+        ScreenSetup.showDatePicker(requireContext(), expiryDate, tomorrow.getTimeInMillis(), lastDay.getTimeInMillis(), day -> {
+            expiryDate = day;
+            binding.expiryDate.setText(DisplayFormat.fullDate(day));
+        });
     }
 
     private void openCamera() {
@@ -124,11 +121,6 @@ public class UploadDocumentDialogFragment extends DialogFragment {
 
     private void upload(Uri image) {
         binding.errorBanner.setVisibility(View.GONE);
-        int day = binding.expiryDay.getSelectedItemPosition() + 1;
-        int month = binding.expiryMonth.getSelectedItemPosition();
-        int year = firstYear + binding.expiryYear.getSelectedItemPosition();
-        long expiryDate = viewModel.getExpiryDate(year, month, day);
-
         Result<Void> result = viewModel.upload(documentType, image, expiryDate);
         if (result instanceof Result.Error) {
             binding.errorBanner.setText(viewModel.getErrorMessage(((Result.Error<Void>) result).code));

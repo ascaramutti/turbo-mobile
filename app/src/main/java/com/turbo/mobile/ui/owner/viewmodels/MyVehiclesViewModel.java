@@ -23,9 +23,9 @@ public class MyVehiclesViewModel {
         return vehicleRepository.getOwnerVehicles(sessionManager.getUserId());
     }
 
-    public long getAvailableUntil(int daysFromToday, int halfHour) {
+    public long getAvailableUntil(long day, int halfHour) {
         Calendar until = Calendar.getInstance();
-        until.add(Calendar.DAY_OF_MONTH, daysFromToday);
+        until.setTimeInMillis(day);
         until.set(Calendar.HOUR_OF_DAY, halfHour / 2);
         until.set(Calendar.MINUTE, halfHour % 2 * 30);
         until.set(Calendar.SECOND, 0);

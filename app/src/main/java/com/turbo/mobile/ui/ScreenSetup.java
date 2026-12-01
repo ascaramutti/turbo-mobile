@@ -1,5 +1,7 @@
 package com.turbo.mobile.ui;
 
+import android.app.DatePickerDialog;
+import android.content.Context;
 import android.graphics.Color;
 import android.view.View;
 import android.widget.ArrayAdapter;
@@ -17,6 +19,8 @@ import com.turbo.mobile.AppContainer;
 import com.turbo.mobile.R;
 import com.turbo.mobile.TurboApp;
 import com.turbo.mobile.ui.auth.AuthViewModel;
+
+import java.util.Calendar;
 
 public class ScreenSetup {
 
@@ -41,5 +45,28 @@ public class ScreenSetup {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(spinner.getContext(), R.layout.item_filter_option, options);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
+    }
+
+    public interface DayPickedListener {
+        void onDayPicked(long day);
+    }
+
+    public static void showDatePicker(Context context, long selectedDay, long firstDay, long lastDay, DayPickedListener listener) {
+        Calendar selected = Calendar.getInstance();
+        selected.setTimeInMillis(selectedDay);
+        DatePickerDialog dialog = new DatePickerDialog(
+                context,
+                (picker, year, month, dayOfMonth) -> {
+                    Calendar picked = Calendar.getInstance();
+                    picked.clear();
+                    picked.set(year, month, dayOfMonth);
+                    listener.onDayPicked(picked.getTimeInMillis());
+                },
+                selected.get(Calendar.YEAR),
+                selected.get(Calendar.MONTH),
+                selected.get(Calendar.DAY_OF_MONTH));
+        dialog.getDatePicker().setMinDate(firstDay);
+        dialog.getDatePicker().setMaxDate(lastDay);
+        dialog.show();
     }
 }
