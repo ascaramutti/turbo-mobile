@@ -126,6 +126,13 @@
         <item name="android:paddingHorizontal">16dp</item>
     </style>
 
+    <style name="TurboDateChip" parent="TurboFilterChip">
+        <item name="android:fontFamily">@font/manrope_semibold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/turbo_nav_item</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
     <style name="TurboPrimaryButton" parent="Widget.Material3.Button">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">52dp</item>

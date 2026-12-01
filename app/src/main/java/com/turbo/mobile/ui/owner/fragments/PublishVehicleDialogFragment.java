@@ -18,6 +18,8 @@ import com.turbo.mobile.ui.DisplayFormat;
 import com.turbo.mobile.ui.ScreenSetup;
 import com.turbo.mobile.ui.owner.viewmodels.MyVehiclesViewModel;
 
+import java.util.Calendar;
+
 public class PublishVehicleDialogFragment extends DialogFragment {
 
     public static final String ARG_VEHICLE_ID = "vehicle_id";
@@ -28,6 +30,7 @@ public class PublishVehicleDialogFragment extends DialogFragment {
 
     private DialogPublishVehicleBinding binding;
     private MyVehiclesViewModel viewModel;
+    private long selectedDay;
 
     public PublishVehicleDialogFragment() {
     }
@@ -41,12 +44,11 @@ public class PublishVehicleDialogFragment extends DialogFragment {
 
         binding.vehicleTitle.setText(requireArguments().getString(ARG_VEHICLE_TITLE));
 
-        String[] days = new String[DAYS_AHEAD];
-        for (int i = 0; i < DAYS_AHEAD; i++) {
-            days[i] = DisplayFormat.dayAndDate(viewModel.getAvailableUntil(i, 0));
-        }
-        ScreenSetup.fillSpinner(binding.publishDay, days);
-        binding.publishDay.setSelection(1);
+        Calendar tomorrow = Calendar.getInstance();
+        tomorrow.add(Calendar.DAY_OF_MONTH, 1);
+        selectedDay = tomorrow.getTimeInMillis();
+        binding.publishDay.setText(DisplayFormat.dayAndDate(selectedDay));
+        binding.publishDay.setOnClickListener(view -> showDayPicker());
 
         ScreenSetup.fillSpinner(binding.publishTime, DisplayFormat.halfHours());
         binding.publishTime.setSelection(SIX_PM);
@@ -70,10 +72,19 @@ public class PublishVehicleDialogFragment extends DialogFragment {
         binding = null;
     }
 
+    private void showDayPicker() {
+        Calendar lastDay = Calendar.getInstance();
+        lastDay.add(Calendar.DAY_OF_MONTH, DAYS_AHEAD - 1);
+        ScreenSetup.showDatePicker(requireContext(), selectedDay, System.currentTimeMillis(), lastDay.getTimeInMillis(), day -> {
+            selectedDay = day;
+            binding.publishDay.setText(DisplayFormat.dayAndDate(day));
+        });
+    }
+
     private void publish() {
         binding.errorBanner.setVisibility(View.GONE);
         long vehicleId = requireArguments().getLong(ARG_VEHICLE_ID);
-        long availableUntil = viewModel.getAvailableUntil(binding.publishDay.getSelectedItemPosition(), binding.publishTime.getSelectedItemPosition());
+        long availableUntil = viewModel.getAvailableUntil(selectedDay, binding.publishTime.getSelectedItemPosition());
         Result<Void> result = viewModel.publish(vehicleId, availableUntil);
         if (result instanceof Result.Success) {
             ((MyVehiclesFragment) requireParentFragment()).loadVehicles();

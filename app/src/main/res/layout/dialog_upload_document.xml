@@ -19,30 +19,11 @@
             style="@style/TurboLabel"
             android:text="@string/my_documents_expiry_date" />
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/expiry_date"
+            style="@style/TurboDateChip"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
-            <Spinner
-                android:id="@+id/expiry_day"
-                style="@style/TurboFilterChip"
-                android:layout_width="0dp"
-                android:layout_weight="1" />
-
-            <Spinner
-                android:id="@+id/expiry_month"
-                style="@style/TurboFilterChip"
-                android:layout_width="0dp"
-                android:layout_weight="1" />
-
-            <Spinner
-                android:id="@+id/expiry_year"
-                style="@style/TurboFilterChip"
-                android:layout_width="0dp"
-                android:layout_marginEnd="0dp"
-                android:layout_weight="1" />
-        </LinearLayout>
+            android:layout_marginEnd="0dp" />
 
         <TextView
             android:id="@+id/error_banner"
