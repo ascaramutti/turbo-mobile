@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
 }
 
 android {
@@ -18,7 +19,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         //true = data fake (JSON seed) - false = ROOM
-        buildConfigField("boolean", "USE_FAKE", "true")
+        buildConfigField("boolean", "USE_FAKE", "false")
     }
 
     buildTypes {
@@ -32,6 +33,7 @@ android {
     //Turn on the buildConfigField to translate to JAVA code
     buildFeatures {
         buildConfig = true
+        viewBinding = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -50,4 +52,11 @@ dependencies {
     implementation("androidx.room:room-runtime:2.8.5")
     annotationProcessor("androidx.room:room-compiler:2.8.5")
     implementation("androidx.work:work-runtime:2.12.0")      //Reminders
+    implementation("androidx.fragment:fragment:1.8.9")
+    implementation("com.google.android.gms:play-services-maps:19.2.0")
+}
+
+secrets {
+    propertiesFileName = "secrets.properties"
+    defaultPropertiesFileName = "local.defaults.properties"
 }

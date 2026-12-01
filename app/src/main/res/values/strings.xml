@@ -1,3 +1,591 @@
 <resources>
+    <!-- App Information -->
     <string name="app_name">TURBO</string>
+
+    <!-- activity_login -->
+    <string name="txtLogTURBO">Log in to Turbo</string>
+    <string name="txtSubTitle">Rent a car for your next shift</string>
+    <string name="txtEmail">Email</string>
+    <string name="txtPassword">Password</string>
+    <string name="tfEmailHint">ana@mail.com</string>
+    <string name="tfPasswordHint">••••••••</string>
+    <string name="btnLogin">Log In</string>
+    <string name="txtNoAccount">Don\'t have an account? Create one</string>
+    <string name="error_invalid_credentials">Invalid email or password</string>
+    <string name="error_account_deactivated">Your account was deactivated by the Admin.</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_invalid_email_format">Invalid email format</string>
+    <string name="error_password_required">Password is required</string>
+
+    <!-- Navigation & Common UI -->
+    <string name="top_bar_back">Back</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_vehicles">Vehicles</string>
+    <string name="nav_bookings">Bookings</string>
+    <string name="nav_earnings">Earnings</string>
+    <string name="nav_alerts">Alerts</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_documents">Documents</string>
+    <string name="nav_users">Users</string>
+    <string name="logout_title">Log out</string>
+    <string name="logout_message">Are you sure you want to log out?</string>
+    <string name="logout_confirm">Log out</string>
+    <string name="logout_cancel">Cancel</string>
+
+    <string name="pending_documents_title">Pending documents</string>
+    <string name="pending_documents_tab_drivers">Drivers (%d)</string>
+    <string name="pending_documents_tab_vehicles">Vehicles (%d)</string>
+    <string name="pending_documents_status">Pending review</string>
+    <string name="pending_documents_type_date">%1$s · %2$s</string>
+    <string name="pending_documents_empty_title">No pending documents</string>
+    <string name="pending_documents_empty_body">All driver and vehicle documents have been reviewed.</string>
+    <string name="document_type_drivers_license">Driver\'s license</string>
+    <string name="document_type_study_permit">Study permit</string>
+    <string name="document_type_insurance">Insurance certificate</string>
+    <string name="document_type_registration">Vehicle registration</string>
+
+    <!-- General Errors -->
+    <string name="error_not_found">This item no longer exists.</string>
+    <string name="error_not_allowed">You cannot do this.</string>
+    <string name="error_unexpected">Something went wrong. Please try again.</string>
+
+    <!-- Search / Driver Home -->
+    <string name="search_title">Find a vehicle</string>
+    <string name="search_subtitle">Approved, active vehicles near you</string>
+    <string name="search_all_zones">All zones</string>
+    <string name="search_any_category">Any category</string>
+    <string name="search_any_price">Any price</string>
+    <string name="search_max_price_option">≤ CAD %d</string>
+    <string name="search_price_per_hour">%s/h</string>
+    <string name="search_rating">★ %.1f</string>
+    <string name="search_empty_title">No vehicles match</string>
+    <string name="search_empty_body">Try removing a filter or increasing your max price.</string>
+    <string name="search_clear_filters">Clear filters</string>
+    <plurals name="search_results">
+        <item quantity="one">%1$s · %2$d result</item>
+        <item quantity="other">%1$s · %2$d results</item>
+    </plurals>
+    <string-array name="search_services">
+        <item>Any service</item>
+        <item>Taxi</item>
+        <item>Delivery</item>
+    </string-array>
+    <string-array name="vehicle_category_names">
+        <item>Sedan</item>
+        <item>SUV</item>
+        <item>Van</item>
+        <item>Truck</item>
+        <item>Compact</item>
+    </string-array>
+    <string-array name="vehicle_service_names">
+        <item>Taxi &amp; Delivery</item>
+        <item>Delivery only</item>
+    </string-array>
+
+    <!-- My Vehicles / Owner Home -->
+    <string name="my_vehicles_title">My vehicles</string>
+    <string name="my_vehicles_add">Add vehicle</string>
+    <string name="my_vehicles_empty_title">Add your first vehicle</string>
+    <string name="my_vehicles_empty_body">Approved and active vehicles can appear in driver search.</string>
+    <string name="my_vehicles_published_until">Published until %s</string>
+    <string name="my_vehicles_change_date">Change date</string>
+    <string name="my_vehicles_hidden_by_owner">Hidden by owner</string>
+    <plurals name="my_vehicles_documents_pending">
+        <item quantity="one">%d document pending</item>
+        <item quantity="other">%d documents pending</item>
+    </plurals>
+    <string name="my_vehicles_insurance_rejected">Insurance rejected</string>
+    <string name="my_vehicles_registration_rejected">Registration rejected</string>
+    <string name="my_vehicles_chip_approved">Approved</string>
+    <string name="my_vehicles_chip_active">Active</string>
+    <string name="my_vehicles_chip_inactive">Inactive</string>
+    <string name="my_vehicles_chip_pending_review">Pending review</string>
+    <string name="my_vehicles_chip_action_needed">Action needed</string>
+    <string name="my_vehicles_chip_not_visible">Not visible</string>
+    <string name="my_vehicles_edit">Edit</string>
+    <string name="my_vehicles_activate">Activate</string>
+    <string name="my_vehicles_deactivate">Deactivate</string>
+    <string name="my_vehicles_documents">Documents</string>
+    <string name="my_vehicles_delete">Delete</string>
+    <string name="my_vehicles_separator" translatable="false">·</string>
+    <plurals name="my_vehicles_deleted">
+        <item quantity="one">Vehicle deleted. %d pending request was rejected.</item>
+        <item quantity="other">Vehicle deleted. %d pending requests were rejected.</item>
+    </plurals>
+    <string name="my_vehicles_error_active_bookings">This vehicle has confirmed or active bookings and cannot be deleted.</string>
+
+    <string name="publish_vehicle_title">Publish until</string>
+    <string name="publish_vehicle_date">Date</string>
+    <string name="publish_vehicle_time">Time</string>
+    <string name="publish_vehicle_hint">Drivers can book shifts that end by this date and time.</string>
+    <string name="publish_vehicle_cancel">Cancel</string>
+    <string name="publish_vehicle_publish">Publish</string>
+    <string name="publish_vehicle_error_not_approved">The vehicle can be published after both documents are approved.</string>
+    <string name="publish_vehicle_error_date">Choose a future date and time.</string>
+    <string name="publish_vehicle_error_deleted">This vehicle was deleted.</string>
+    <string name="vehicle_detail_not_available">This vehicle is no longer available.</string>
+    <string name="vehicle_detail_photo">Vehicle photo</string>
+    <string name="vehicle_detail_owner">Owner</string>
+    <string name="vehicle_detail_no_reviews">No reviews yet</string>
+    <plurals name="vehicle_detail_rating">
+        <item quantity="one">★ %1$.1f · %2$d review</item>
+        <item quantity="other">★ %1$.1f · %2$d reviews</item>
+    </plurals>
+    <string name="vehicle_detail_pickup">Pickup</string>
+    <string name="vehicle_detail_documents_required">Both documents must be approved before you can request a booking.</string>
+    <string name="vehicle_detail_book_shift">Book a shift</string>
+    <string name="vehicle_detail_available_until">Available until %1$s · %2$s</string>
+    <string name="vehicle_detail_hours">%d h</string>
+    <string-array name="vehicle_detail_services">
+        <item>Delivery</item>
+        <item>Taxi</item>
+    </string-array>
+    <string name="vehicle_detail_price">%1$d h × %2$s · Total %3$s</string>
+    <string name="vehicle_detail_too_soon">Shifts must start at least 2 hours from now.</string>
+    <string name="vehicle_detail_after_available">This car is available until %1$s · %2$s.</string>
+    <string name="vehicle_detail_request">Request booking</string>
+
+    <string name="booking_confirm_title">Request this booking?</string>
+    <string name="booking_confirm_vehicle">%1$s · %2$s</string>
+    <string name="booking_confirm_shift">%1$s · %2$s (%3$d h)</string>
+    <string name="booking_confirm_total">Total: %s</string>
+    <string name="booking_confirm_payment">You will pay after the owner confirms (before %1$s · %2$s).</string>
+    <string name="booking_confirm_cancel">Cancel</string>
+    <string name="booking_confirm_request">Request</string>
+    <string name="booking_confirm_sent">Request sent</string>
+    <string name="booking_confirm_error_not_verified">Your documents must be approved before you can book.</string>
+    <string name="booking_confirm_error_inactive">Your account is not active.</string>
+    <string name="booking_confirm_error_documents_expire">Your license or study permit expires before this shift ends.</string>
+    <string name="booking_confirm_error_not_published">This vehicle is not available for booking.</string>
+    <string name="booking_confirm_error_too_far">You can book up to 14 days ahead.</string>
+    <string name="booking_confirm_error_start_step">Choose a start time in 30-minute steps.</string>
+    <string name="booking_confirm_error_duration">A shift is 4 or 8 hours.</string>
+    <string name="booking_confirm_error_taxi_class">Taxi needs a Class 4 license.</string>
+    <string name="booking_confirm_error_taxi_offered">This vehicle is for delivery only.</string>
+    <string name="booking_confirm_error_vehicle_overlap">This vehicle is already booked at that time.</string>
+    <string name="booking_confirm_error_driver_overlap">You already have a booking at that time.</string>
+    <string name="booking_confirm_error_weekly_limit">This booking goes over your 24-hour weekly limit.</string>
+
+    <string name="vehicle_form_add_title">Add vehicle</string>
+    <string name="vehicle_form_edit_title">Edit %1$s %2$s</string>
+    <string name="vehicle_form_photo">Vehicle photo</string>
+    <string name="vehicle_form_remove_photo">Remove photo</string>
+    <string name="vehicle_form_add_photo">+ Add photo</string>
+    <string name="vehicle_form_photo_minimum">Minimum 1</string>
+    <string name="vehicle_form_required">Required</string>
+    <string name="vehicle_form_make">Make</string>
+    <string name="vehicle_form_model">Model</string>
+    <string name="vehicle_form_year">Year</string>
+    <string name="vehicle_form_plate">Plate</string>
+    <string name="vehicle_form_vin">VIN</string>
+    <string name="vehicle_form_category">Category</string>
+    <string name="vehicle_form_fuel">Fuel</string>
+    <string name="vehicle_form_service">Service</string>
+    <string name="vehicle_form_rate">Rate / hour (CAD)</string>
+    <string name="vehicle_form_zone">Zone</string>
+    <string name="vehicle_form_location">Location</string>
+    <string name="vehicle_form_documents">Documents</string>
+    <string name="vehicle_form_insurance">Insurance</string>
+    <string name="vehicle_form_insurance_added">Insurance ✓</string>
+    <string name="vehicle_form_registration">Registration</string>
+    <string name="vehicle_form_registration_added">Registration ✓</string>
+    <string name="vehicle_form_not_salvage">This vehicle is not salvage / rebuilt</string>
+    <string name="vehicle_form_save">Save vehicle</string>
+    <string name="vehicle_form_save_changes">Save changes</string>
+    <string name="vehicle_form_restore_message">You deleted this vehicle before. Restore it?</string>
+    <string name="vehicle_form_restore">Restore vehicle</string>
+    <string name="vehicle_form_error_required">Complete the required fields.</string>
+    <string name="vehicle_form_error_invalid_vin">Invalid VIN. It has 17 characters and no I, O or Q.</string>
+    <string name="vehicle_form_error_vin_taken">This VIN is already registered.</string>
+    <string name="vehicle_form_error_plate_taken">This plate is already registered.</string>
+    <string name="vehicle_form_error_too_old">The vehicle must be less than 9 years old.</string>
+    <string name="vehicle_form_error_compact">Compact cars are for delivery only.</string>
+    <string name="vehicle_form_error_photo_required">Add at least one photo.</string>
+    <string name="vehicle_form_error_documents_required">Attach both documents.</string>
+    <string name="vehicle_form_error_last_photo">A vehicle needs at least one photo.</string>
+    <string name="vehicle_form_error_file">Could not save the images.</string>
+    <string name="vehicle_form_error_deleted">This vehicle was deleted.</string>
+    <string name="vehicle_form_error_approved_document">Approved documents cannot be replaced.</string>
+    <string name="vehicle_form_documents_warning">Newly uploaded documents will return to Pending review.</string>
+    <string name="vehicle_form_insurance_title">Insurance certificate</string>
+    <string name="vehicle_form_registration_title">Vehicle registration</string>
+    <string name="vehicle_form_document_reason">Reason: %s</string>
+    <string name="vehicle_form_document_uploaded">Uploaded %s</string>
+    <string name="vehicle_form_document_current">Current document</string>
+    <string name="vehicle_form_document_rejected">Rejected</string>
+    <string name="vehicle_form_document_pending">Pending review</string>
+    <string name="vehicle_form_document_approved">Approved</string>
+    <string name="vehicle_form_reupload">Re-upload ›</string>
+    <string name="vehicle_form_replace">Replace ›</string>
+    <string name="vehicle_form_document_sent">%s uploaded — pending review.</string>
+
+    <string name="my_bookings_title">My bookings</string>
+    <string name="my_bookings_upcoming">Upcoming</string>
+    <string name="my_bookings_in_progress">In progress</string>
+    <string name="my_bookings_history">History</string>
+    <string name="my_bookings_this_week">This week</string>
+    <string name="my_bookings_this_month">This month</string>
+    <string name="my_bookings_total_spent">Total spent</string>
+    <string name="my_bookings_completed">Completed shifts</string>
+    <string name="my_bookings_week_hours">%1$d of %2$d h</string>
+    <string name="my_bookings_empty_title">No bookings here</string>
+    <string name="my_bookings_empty_body">Your requests and trips will show up here.</string>
+    <string name="my_bookings_time">%1$s · %2$s</string>
+    <plurals name="my_bookings_hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="my_bookings_chip_pending">Pending</string>
+    <string name="my_bookings_chip_confirmed">Confirmed</string>
+    <string name="my_bookings_chip_in_progress">In progress</string>
+    <string name="my_bookings_chip_completed">Completed</string>
+    <string name="my_bookings_chip_rejected">Rejected</string>
+    <string name="my_bookings_chip_expired">Expired</string>
+    <string name="my_bookings_chip_cancelled">Cancelled</string>
+    <string name="my_bookings_chip_paid">Paid</string>
+    <string name="my_bookings_chip_payment_pending">Payment pending</string>
+    <string name="my_bookings_waiting_owner">Waiting for owner</string>
+    <string name="my_bookings_ready">Ready to start</string>
+    <string name="my_bookings_pay_now">Pay now · %s</string>
+    <string name="my_bookings_trip_ends">Trip ends at %s</string>
+    <string name="my_bookings_overdue">Overdue: the trip ended at %s</string>
+    <string name="my_bookings_declined">Request declined</string>
+    <string name="my_bookings_no_response">No owner response</string>
+    <string name="my_bookings_cancelled_before_payment">Cancelled before payment</string>
+
+    <string name="booking_detail_title">Booking #%d</string>
+    <string name="booking_detail_photo">Vehicle photo</string>
+    <string name="booking_detail_step_pending">Pending</string>
+    <string name="booking_detail_step_confirmed">Confirmed</string>
+    <string name="booking_detail_step_in_progress">In progress</string>
+    <string name="booking_detail_step_completed">Completed</string>
+    <string name="booking_detail_owner">Owner: %s</string>
+    <string name="booking_detail_owner_rating">Owner: %1$s · ★ %2$.1f</string>
+    <string name="booking_detail_overdue">Overdue</string>
+    <string name="booking_detail_when_label">When</string>
+    <string name="booking_detail_when">%1$s · %2$s (%3$d h) · %4$s</string>
+    <string name="booking_detail_taxi">Taxi</string>
+    <string name="booking_detail_delivery">Delivery</string>
+    <string name="booking_detail_pickup_label">Pickup address</string>
+    <string name="booking_detail_rental">Rental (%1$d h × %2$s)</string>
+    <string name="booking_detail_waiting_owner">Waiting for the owner to confirm. You pay after the owner confirms.</string>
+    <string name="booking_detail_ready">Paid · Your booking is ready.</string>
+    <string name="booking_detail_pay_before">Pay before %1$s, %2$s or the booking is cancelled</string>
+    <string name="booking_detail_trip_ends">Trip in progress · ends at %s</string>
+    <string name="booking_detail_overdue_note">The trip ended at %s. End it now.</string>
+    <string name="booking_detail_photos">Trip completed · Pickup photos %1$d · Return photos %2$d</string>
+    <string name="booking_detail_rejected">Booking request rejected by the owner.</string>
+    <string name="booking_detail_expired">Booking request expired without a response.</string>
+    <string name="booking_detail_cancelled">Booking cancelled.</string>
+    <string name="booking_detail_cancelled_reason">Cancelled: %s</string>
+    <string name="booking_detail_reviews">Reviews</string>
+    <string name="booking_detail_review_title">%1$s · ★ %2$d</string>
+    <string name="booking_detail_pay">Pay %s</string>
+    <string name="booking_detail_start_trip">Start trip</string>
+    <string name="booking_detail_end_trip">End trip</string>
+    <string name="booking_detail_review">Rate your experience</string>
+    <string name="booking_detail_cancel">Cancel booking</string>
+    <string name="booking_detail_cancel_done">Booking cancelled</string>
+    <string name="booking_detail_error_not_cancellable">This booking cannot be cancelled (no refunds after payment).</string>
+    <string name="booking_detail_paid">Payment complete</string>
+    <string name="booking_detail_driver">Driver: %s</string>
+    <string name="booking_detail_driver_rating">Driver: %1$s · ★ %2$.1f</string>
+    <string name="booking_detail_owner_pending">New request. Confirm it or reject it.</string>
+    <plurals name="booking_detail_owner_overlapping">
+        <item quantity="one">New request. Confirming it will reject %d overlapping request.</item>
+        <item quantity="other">New request. Confirming it will reject %d overlapping requests.</item>
+    </plurals>
+    <string name="booking_detail_owner_paid">Paid · You receive %s</string>
+    <string name="booking_detail_owner_unpaid">Unpaid · The driver has to pay before %1$s, %2$s</string>
+    <string name="booking_detail_owner_rejected">You rejected this request.</string>
+    <string name="booking_detail_owner_rejected_reason">Rejected: %s</string>
+    <string name="booking_detail_owner_overdue">Overdue · The trip ended at %s</string>
+    <string name="booking_detail_confirm">Confirm request</string>
+    <string name="booking_detail_confirm_done">Booking confirmed</string>
+    <string name="booking_detail_reject">Reject request</string>
+    <string name="booking_detail_reject_done">Request rejected</string>
+    <string name="booking_detail_review_driver">Rate the driver</string>
+    <string name="booking_detail_review_done">Thanks for your review</string>
+
+    <string name="payment_title">Payment</string>
+    <string name="payment_amount">Amount: %s</string>
+    <string name="payment_card_label">Card number</string>
+    <string name="payment_card_hint">4242 4242 4242 4242</string>
+    <string name="payment_expiry_label">Expiry</string>
+    <string name="payment_expiry_hint">MM/YY</string>
+    <string name="payment_cvv_label">CVV</string>
+    <string name="payment_cvv_hint">123</string>
+    <string name="payment_simulated">Simulated payment — no real charge.</string>
+    <string name="payment_cancel">Cancel</string>
+    <string name="payment_pay">Pay %s</string>
+    <string name="payment_error_card">Invalid card number</string>
+    <string name="payment_error_expiry">Invalid expiry date. Use MM/YY in the future.</string>
+    <string name="payment_error_cvv">Invalid CVV. Use the 3 digits on the back of the card.</string>
+    <string name="payment_error_not_confirmed">Only confirmed bookings can be paid.</string>
+    <string name="payment_error_already_paid">This booking is already paid.</string>
+    <string name="payment_error_deadline">The payment deadline has passed.</string>
+    <string name="payment_error_declined">Your card was declined. Try another card.</string>
+
+    <string name="booking_requests_title">Bookings</string>
+    <string name="booking_requests_tab_requests">Requests (%d)</string>
+    <string name="booking_requests_tab_upcoming">Upcoming</string>
+    <string name="booking_requests_tab_history">History</string>
+    <string name="booking_requests_empty_title">Nothing here yet</string>
+    <string name="booking_requests_empty_body">Requests from drivers and your bookings will show up here.</string>
+    <string name="booking_requests_driver_rating">%1$s · ★ %2$.1f</string>
+    <string name="booking_requests_time">%1$s · %2$s · %3$s</string>
+    <string name="booking_requests_chip_confirmed">Confirmed</string>
+    <string name="booking_requests_chip_paid">Paid</string>
+    <string name="booking_requests_chip_unpaid">Unpaid</string>
+    <string name="booking_requests_chip_in_progress">In progress</string>
+    <string name="booking_requests_chip_overdue">Overdue</string>
+    <string name="booking_requests_chip_completed">Completed</string>
+    <string name="booking_requests_chip_rejected">Rejected</string>
+    <string name="booking_requests_chip_expired">Expired</string>
+    <string name="booking_requests_chip_cancelled">Cancelled</string>
+    <string name="booking_requests_reject">Reject</string>
+    <string name="booking_requests_confirm">Confirm</string>
+    <string name="booking_requests_confirmed">Booking confirmed</string>
+    <plurals name="booking_requests_confirmed_overlap">
+        <item quantity="one">Booking confirmed. %d overlapping request was rejected.</item>
+        <item quantity="other">Booking confirmed. %d overlapping requests were rejected.</item>
+    </plurals>
+    <string name="booking_requests_rejected">Request rejected</string>
+    <string name="booking_requests_reject_title">Reject this request?</string>
+    <string name="booking_requests_reject_body">The driver will see your reason.</string>
+    <string name="booking_requests_reason_label">Reason</string>
+    <string name="booking_requests_reason_hint">e.g. The car is in the shop that day</string>
+    <string name="booking_requests_reject_cancel">Cancel</string>
+    <string name="booking_requests_error_reason">Please write a reason.</string>
+    <string name="booking_requests_error_not_pending">This request is no longer pending.</string>
+    <string name="booking_requests_error_too_late">It is too late to confirm this request.</string>
+    <string name="booking_requests_error_driver_not_verified">The driver\'s documents are under review.</string>
+    <string name="booking_requests_error_documents_expire">The driver\'s documents expire before this shift ends.</string>
+    <string name="booking_requests_error_driver_inactive">The driver\'s account is not active.</string>
+    <string name="booking_requests_error_vehicle_not_approved">This vehicle is not approved.</string>
+    <string name="booking_requests_error_vehicle_deleted">This vehicle was deleted.</string>
+
+    <string name="trip_photos_pickup_title">Pickup photos</string>
+    <string name="trip_photos_pickup_body">Take 1–5 photos of the vehicle before starting (front, back, sides, interior).</string>
+    <string name="trip_photos_return_title">Return photos</string>
+    <string name="trip_photos_return_body">Take 1–5 photos of the vehicle before ending the trip (front, back, sides, interior).</string>
+    <string name="trip_photos_count">%1$d of %2$d photos</string>
+    <string name="trip_photos_camera">Camera</string>
+    <string name="trip_photos_start">Start trip</string>
+    <string name="trip_photos_end">End trip</string>
+    <string name="trip_photos_error_camera">Could not open the camera.</string>
+    <string name="trip_photos_error_photo_count">Take 1 to 5 photos.</string>
+    <string name="trip_photos_error_not_paid">Pay the booking first.</string>
+    <string name="trip_photos_error_start_window">You can start from 15 minutes before to 60 minutes after the start time.</string>
+    <string name="trip_photos_error_cannot_start">This booking cannot be started.</string>
+    <string name="trip_photos_error_not_in_progress">This trip is not in progress.</string>
+    <string name="trip_photos_error_file">Could not save the photos.</string>
+
+    <string-array name="vehicle_fuel_names">
+        <item>Gasoline</item>
+        <item>Diesel</item>
+        <item>Electric</item>
+        <item>Hybrid</item>
+    </string-array>
+
+    <!-- Document Review (W-22, W-23, W-24) -->
+    <string name="document_review_title">Document review</string>
+    <string name="document_review_image_description">Document photo</string>
+    <string name="document_review_driver_header">Driver information</string>
+    <string name="document_review_vehicle_header">Vehicle information</string>
+    <string name="document_review_driver_name">Driver: %s</string>
+    <string name="document_review_document_number">Document #: %s</string>
+    <string name="document_review_license_class">License Class: %s</string>
+    <string name="document_review_expiry_date">Expiry: %s</string>
+    <string name="document_review_vehicle_title">Vehicle: %s</string>
+    <string name="document_review_owner_name">Owner: %s</string>
+    <string name="document_review_vin">VIN: %s</string>
+    <string name="document_review_plate">Plate: %s</string>
+    <string name="document_review_other_document">Other document: %s</string>
+    <string name="document_status_not_uploaded">Not uploaded</string>
+    <string name="document_review_approve">Approve</string>
+    <string name="document_review_reject">Reject</string>
+    <string name="document_review_approved_toast">Document approved</string>
+    <string name="document_review_rejected_toast">Document rejected</string>
+    <string name="document_review_reject_title">Reject document?</string>
+    <string name="document_review_reject_body">The user will see the rejection reason.</string>
+    <string name="document_review_reason_label">Reason</string>
+    <string name="document_review_reason_hint">e.g. Expired document, blurry photo</string>
+    <string name="document_review_error_reason">Reason must be at least 5 characters.</string>
+    <string name="document_review_error_not_pending">This document is no longer pending.</string>
+    <string name="document_review_cancel">Cancel</string>
+
+    <string name="earnings_title">Earnings</string>
+    <string name="earnings_vehicle">Vehicle</string>
+    <string name="earnings_all_vehicles">All vehicles</string>
+    <string name="earnings_total_earned">Total earned</string>
+    <string name="earnings_completed">Completed</string>
+    <string name="earnings_this_month">This month</string>
+    <string name="earnings_history">History</string>
+    <string name="earnings_vehicle_and_driver">%1$s · %2$s</string>
+    <string name="earnings_day_and_hours">%1$s · %2$d h</string>
+    <string name="earnings_payout">+%1$s</string>
+    <string name="earnings_empty_title">No earnings yet</string>
+    <string name="earnings_empty_body">Paid shifts will show up here.</string>
+
+    <string name="review_title">Rate your experience</string>
+    <string name="review_question_owner">How was %s as a car owner?</string>
+    <string name="review_question_driver">How was %s as a driver?</string>
+    <string name="review_comment_label">Comment (optional)</string>
+    <string name="review_comment_hint">Clean car, easy pickup…</string>
+    <string name="review_later">Later</string>
+    <string name="review_submit">Submit</string>
+    <string name="review_error_invalid_rating">Choose 1 to 5 stars.</string>
+    <string name="review_error_not_completed">You can review only completed bookings.</string>
+    <string name="review_error_already_reviewed">You already reviewed this booking.</string>
+
+    <!-- Profile (W-04) -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_documents">My documents</string>
+    <string name="profile_documents_subtitle">License · Study permit</string>
+    <string name="profile_rating_format">★ %1$.1f (%2$d)</string>
+    <string name="profile_no_ratings">No ratings yet</string>
+    <string name="profile_status_verified">Verified</string>
+    <string name="profile_status_pending">Pending review</string>
+    <string name="profile_status_rejected">Action needed</string>
+    <string name="profile_role_driver_class">%1$s · Driver (%2$s)</string>
+    <string name="profile_role_driver">%1$s · Driver</string>
+    <string name="profile_role_owner">%1$s · Car Owner</string>
+    <string name="profile_role_admin">%1$s · Admin</string>
+    <string name="edit_profile_title">Edit profile</string>
+    <string name="edit_profile_first_name_label">First name</string>
+    <string name="edit_profile_last_name_label">Last name</string>
+    <string name="edit_profile_phone_label">Phone</string>
+    <string name="edit_profile_phone_hint">e.g. 604-555-0101</string>
+    <string name="edit_profile_change_photo">Change photo</string>
+    <string name="edit_profile_save">Save changes</string>
+    <string name="edit_profile_success">Profile updated</string>
+    <string name="edit_profile_error_first_name">First name is required</string>
+    <string name="edit_profile_error_last_name">Last name is required</string>
+    <string name="edit_profile_error_phone">Enter a valid 10-digit phone number</string>
+    <string name="edit_profile_error_invalid_input">Please check this field.</string>
+    <string name="edit_profile_error_photo">Could not save the photo.</string>
+
+    <string name="my_documents_title">My documents</string>
+    <string name="my_documents_rejected_banner">A document was rejected — re-upload it to book.</string>
+    <string name="my_documents_pending_banner">Pending verification — you can book once both documents are approved.</string>
+    <string name="my_documents_license">Driver\'s license</string>
+    <string name="my_documents_study_permit">Study permit</string>
+    <string name="my_documents_not_uploaded">Not uploaded yet</string>
+    <string name="my_documents_reason">Reason: %s</string>
+    <string name="my_documents_uploaded">Uploaded %s</string>
+    <string name="my_documents_expires_on">Expires %s</string>
+    <string name="my_documents_expires_in">Expires in %d days</string>
+    <string name="my_documents_expired">Expired</string>
+    <string name="my_documents_rejected">Rejected</string>
+    <string name="my_documents_pending">Pending review</string>
+    <string name="my_documents_approved">Approved</string>
+    <string name="my_documents_upload">Upload ›</string>
+    <string name="my_documents_reupload">Re-upload ›</string>
+    <string name="my_documents_replace">Replace ›</string>
+    <string name="my_documents_renew">Renew ›</string>
+    <string name="my_documents_sent">%s uploaded — pending review.</string>
+    <string name="my_documents_upload_license">Upload driver\'s license</string>
+    <string name="my_documents_upload_study_permit">Upload study permit</string>
+    <string name="my_documents_expiry_date">Expiry date</string>
+    <string name="my_documents_take_photo">Take photo</string>
+    <string name="my_documents_choose_from_gallery">Choose from gallery</string>
+    <string name="my_documents_error_approved">This document is approved. You can renew it 30 days before it expires.</string>
+    <string name="my_documents_error_expiry">The expiry date must be in the future.</string>
+    <string name="my_documents_error_file">Could not save the image.</string>
+
+    <!-- All Bookings & Inspection Photos (W-25, W-26) -->
+    <string name="all_bookings_title">All bookings</string>
+    <string name="all_bookings_month_label">Month</string>
+    <string name="all_bookings_status_label">Status</string>
+    <string name="all_bookings_status_all">All</string>
+    <string name="all_bookings_platform_fee">Platform (20%)</string>
+    <string name="all_bookings_payments">Payments</string>
+    <string name="all_bookings_completed">Completed</string>
+    <string name="all_bookings_item_title">#%1$d %2$s</string>
+    <string name="all_bookings_parties_date">%1$s → %2$s · %3$s</string>
+    <string name="all_bookings_paid">Paid · %1$s</string>
+    <string name="all_bookings_not_paid_yet">Not paid yet · %1$s</string>
+    <string name="all_bookings_not_paid">Not paid · %1$s</string>
+    <string name="all_bookings_empty_title">No bookings found</string>
+    <string name="all_bookings_empty_body">No bookings match the selected status.</string>
+    <string name="booking_detail_inspection_photos">Inspection photos</string>
+    <string name="inspection_photos_title">Booking #%1$d photos</string>
+    <string name="inspection_photos_pickup">Pickup</string>
+    <string name="inspection_photos_return">Return</string>
+    <string name="inspection_photos_none">No photos</string>
+
+    <!-- Users (W-27) -->
+    <string name="users_title">Users</string>
+    <string name="users_search_label">Search</string>
+    <string name="users_search_hint">Name or email</string>
+    <string name="users_role_label">Role</string>
+    <string name="users_role_all">All</string>
+    <string name="users_role_driver">Driver</string>
+    <string name="users_role_owner">Car Owner</string>
+    <string name="users_item_subtitle">%1$s · %2$s</string>
+    <string name="users_deactivate_title">Deactivate %1$s?</string>
+    <string name="users_deactivate_message">They will not be able to log in. All their bookings will be cancelled, including paid ones. Payments are not refunded.</string>
+    <string name="users_deactivate_confirm">Deactivate</string>
+    <string name="users_deactivated_toast">User deactivated</string>
+    <string name="users_activated_toast">User activated</string>
+    <string name="users_error_admin">Admins cannot be changed.</string>
+    <string name="users_empty_title">No users found</string>
+    <string name="users_empty_body">No users match your search.</string>
+
+    <!-- Notifications (W-03) -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_mark_all_read">Mark all as read</string>
+    <string name="notifications_new">New</string>
+    <string name="notifications_empty_title">No notifications</string>
+    <string name="notifications_empty_body">Your alerts and reminders will show up here.</string>
+
+    <!-- Register (W-02) -->
+    <string name="register_title">Create account</string>
+    <string name="register_role_driver">Driver</string>
+    <string name="register_role_owner">Car Owner</string>
+    <string name="register_first_name">First name</string>
+    <string name="register_last_name">Last name</string>
+    <string name="register_email">Email</string>
+    <string name="register_phone">Phone</string>
+    <string name="register_phone_hint">e.g. 604-555-0123</string>
+    <string name="register_dob">Date of birth</string>
+    <string name="register_select_date">Select date</string>
+    <string name="register_password">Password</string>
+    <string name="register_confirm_password">Confirm password</string>
+    <string name="register_driver_header">Driver information</string>
+    <string name="register_license_number">License number</string>
+    <string name="register_license_class">License class</string>
+    <string name="register_license_expiry">License expiry</string>
+    <string name="register_study_permit">Study permit #</string>
+    <string name="register_permit_expiry">Permit expiry</string>
+    <string name="register_terms">I accept the Terms &amp; Conditions</string>
+    <string name="register_button">Create account</string>
+    <string name="register_error_required">Complete all required fields.</string>
+    <string name="register_error_phone">Enter a valid 10-digit phone number.</string>
+    <string name="register_error_password_short">Password must be at least 8 characters.</string>
+    <string name="register_error_password_mismatch">Passwords do not match.</string>
+    <string name="register_error_terms">Please accept the Terms &amp; Conditions.</string>
+    <string name="register_error_email_taken">This email is already registered.</string>
+    <string name="register_error_license_taken">This license number is already registered.</string>
+    <string name="register_error_under_18">You must be 18 or older.</string>
+    <string name="register_error_expiry">Expiry dates must be in the future.</string>
+
+
+    <!-- Maps -->
+    <string name="map_picker_hint">Drag the map to place the pin on the pickup spot.</string>
+    <string name="map_picker_confirm">Confirm location</string>
+    <string name="vehicle_form_pick_on_map">Pick on map</string>
+    <string name="map_picker_search_hint">Search an address</string>
+    <string name="map_picker_search">Search</string>
+    <string name="map_picker_not_found">Address not found. Try adding the city.</string>
+
+    <!-- Notification -->
+    <string name="notification_paid_title">Payment received</string>
+    <string name="notification_paid_message">Booking #%1$d is paid. You will get a reminder before your shift.</string>
+
+    <!-- Service -->
+    <string name="notification_reminder_title">Shift reminder</string>
+    <string name="notification_reminder_message">Your %1$s shift starts at %2$s. Pickup: %3$s.</string>
 </resources>
